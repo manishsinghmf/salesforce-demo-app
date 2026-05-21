@@ -1,0 +1,26 @@
+{
+  "name": "salesforce-mock-erp-sync",
+  "version": "1.0.0",
+  "description": "Salesforce ↔ Mock ERP bi-directional integration prototype using Node.js, Express, REST APIs, External IDs, and upserts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check config/env.js && node --check routes/customers.js && node --check routes/orders.js && node --check services/logger.js && node --check services/salesforceAuth.js && node --check services/salesforceCustomerSync.js && node --check services/salesforceOrderSync.js && node --check services/pollingService.js"
+  },
+  "keywords": [
+    "salesforce",
+    "erp",
+    "integration",
+    "external-id",
+    "upsert"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "customer_id": "ERP1001",
+    "name": "John Doe",
+    "loyalty_status": "Gold"
+  },
+  {
+    "customer_id": "ERP1002",
+    "name": "Alice Smith",
+    "loyalty_status": "Silver"
+  }
+]

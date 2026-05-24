@@ -8,14 +8,11 @@ const {
   queryUpdatedSalesforceOrders,
   applySalesforceOrdersToErp
 } = require('./salesforceOrderSync');
-
-const syncState = {
-  lastSalesforceToErpSync: new Date(0).toISOString(),
-  lastRunStartedAt: null,
-  lastRunFinishedAt: null,
-  lastRunStatus: 'NEVER_RUN',
-  lastRunError: null
-};
+const {
+  readSyncState,
+  writeSyncState,
+  summarizeRun
+} = require('./syncState');
 
 function toSoqlDateTime(isoValue) {
   return isoValue.replace(/\.\d{3}Z$/, 'Z');
@@ -23,12 +20,17 @@ function toSoqlDateTime(isoValue) {
 
 async function syncSalesforceToErp() {
   const startedAt = new Date();
-  syncState.lastRunStartedAt = startedAt.toISOString();
-  syncState.lastRunStatus = 'RUNNING';
-  syncState.lastRunError = null;
+  const currentState = await readSyncState();
+  await writeSyncState({
+    ...currentState,
+    lastRunStartedAt: startedAt.toISOString(),
+    lastRunStatus: 'RUNNING',
+    lastRunError: null,
+    lastDirection: 'Salesforce → ERP'
+  });
 
   try {
-    const since = toSoqlDateTime(syncState.lastSalesforceToErpSync);
+    const since = toSoqlDateTime(currentState.lastSalesforceToERPSync || new Date(0).toISOString());
     const [customerRecords, orderRecords] = await Promise.all([
       queryUpdatedSalesforceCustomers(since),
       queryUpdatedSalesforceOrders(since)
@@ -40,27 +42,47 @@ async function syncSalesforceToErp() {
     ]);
 
     const finishedAt = new Date();
-    syncState.lastSalesforceToErpSync = startedAt.toISOString();
-    syncState.lastRunFinishedAt = finishedAt.toISOString();
-    syncState.lastRunStatus = 'SUCCESS';
+    const state = await writeSyncState({
+      ...currentState,
+      ...summarizeRun('Salesforce → ERP', startedAt, finishedAt, customers, orders),
+      lastSalesforceToERPSync: startedAt.toISOString()
+    });
 
     return {
       success: customers.success && orders.success,
       since,
       customers,
       orders,
-      state: syncState
+      state
     };
   } catch (error) {
-    syncState.lastRunFinishedAt = new Date().toISOString();
-    syncState.lastRunStatus = 'FAILURE';
-    syncState.lastRunError = error.salesforceDetails || error.message;
+    await writeSyncState({
+      ...currentState,
+      ...summarizeRun(
+        'Salesforce → ERP',
+        startedAt,
+        new Date(),
+        null,
+        null,
+        error.salesforceDetails || error.message
+      )
+    });
     throw error;
   }
 }
 
-function getSyncStatus() {
-  return { ...syncState };
+async function recordErpToSalesforceSync({ startedAt, customers, orders, error = null }) {
+  const currentState = await readSyncState();
+  const finishedAt = new Date();
+  return writeSyncState({
+    ...currentState,
+    ...summarizeRun('ERP → Salesforce', startedAt, finishedAt, customers, orders, error),
+    lastERPToSalesforceSync: error ? currentState.lastERPToSalesforceSync : startedAt.toISOString()
+  });
+}
+
+async function getSyncStatus() {
+  return readSyncState();
 }
 
 function startPolling() {
@@ -84,6 +106,7 @@ function startPolling() {
 
 module.exports = {
   syncSalesforceToErp,
+  recordErpToSalesforceSync,
   getSyncStatus,
   startPolling
 };

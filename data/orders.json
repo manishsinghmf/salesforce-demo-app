@@ -1,12 +1,122 @@
 [
   {
-    "order_id": "ORD1001",
-    "customer_id": "ERP1001",
-    "order_total": 1200
+    "order_id": "ORD-9001",
+    "customer_id": "CUST-1001",
+    "order_total": 1250.5
   },
   {
-    "order_id": "ORD1002",
-    "customer_id": "ERP1002",
-    "order_total": 800
+    "order_id": "ORD-9002",
+    "customer_id": "CUST-1001",
+    "order_total": 860
+  },
+  {
+    "order_id": "ORD-9003",
+    "customer_id": "CUST-1002",
+    "order_total": 430.75
+  },
+  {
+    "order_id": "ORD-9004",
+    "customer_id": "CUST-1002",
+    "order_total": 2199.99
+  },
+  {
+    "order_id": "ORD-9005",
+    "customer_id": "CUST-1003",
+    "order_total": 315
+  },
+  {
+    "order_id": "ORD-9006",
+    "customer_id": "CUST-1004",
+    "order_total": 7850
+  },
+  {
+    "order_id": "ORD-9007",
+    "customer_id": "CUST-1004",
+    "order_total": 1499
+  },
+  {
+    "order_id": "ORD-9008",
+    "customer_id": "CUST-1005",
+    "order_total": 642.2
+  },
+  {
+    "order_id": "ORD-9009",
+    "customer_id": "CUST-1006",
+    "order_total": 980.45
+  },
+  {
+    "order_id": "ORD-9010",
+    "customer_id": "CUST-1006",
+    "order_total": 1225
+  },
+  {
+    "order_id": "ORD-9011",
+    "customer_id": "CUST-1007",
+    "order_total": 5400
+  },
+  {
+    "order_id": "ORD-9012",
+    "customer_id": "CUST-1008",
+    "order_total": 275
+  },
+  {
+    "order_id": "ORD-9013",
+    "customer_id": "CUST-1008",
+    "order_total": 1199.95
+  },
+  {
+    "order_id": "ORD-9014",
+    "customer_id": "CUST-1009",
+    "order_total": 3300
+  },
+  {
+    "order_id": "ORD-9015",
+    "customer_id": "CUST-1009",
+    "order_total": 245.5
+  },
+  {
+    "order_id": "ORD-9016",
+    "customer_id": "CUST-1010",
+    "order_total": 765
+  },
+  {
+    "order_id": "ORD-9017",
+    "customer_id": "CUST-1011",
+    "order_total": 1888.88
+  },
+  {
+    "order_id": "ORD-9018",
+    "customer_id": "CUST-1011",
+    "order_total": 410
+  },
+  {
+    "order_id": "ORD-9019",
+    "customer_id": "CUST-1012",
+    "order_total": 6200
+  },
+  {
+    "order_id": "ORD-9020",
+    "customer_id": "CUST-1012",
+    "order_total": 950.25
+  },
+  {
+    "order_id": "ORD-9021",
+    "customer_id": "CUST-1003",
+    "order_total": 129.99
+  },
+  {
+    "order_id": "ORD-9022",
+    "customer_id": "CUST-1005",
+    "order_total": 1430
+  },
+  {
+    "order_id": "ORD-9023",
+    "customer_id": "CUST-1007",
+    "order_total": 875.4
+  },
+  {
+    "order_id": "ORD-9024",
+    "customer_id": "CUST-1010",
+    "order_total": 2999
   }
 ]

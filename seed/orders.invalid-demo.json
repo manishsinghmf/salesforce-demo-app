@@ -1,0 +1,12 @@
+[
+  {
+    "order_id": "ORD-BAD-1",
+    "customer_id": "CUST-1001",
+    "order_total": 0
+  },
+  {
+    "order_id": "ORD-BAD-2",
+    "customer_id": "CUST-9999",
+    "order_total": 250
+  }
+]

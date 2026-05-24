@@ -92,6 +92,15 @@ async function salesforceRequest(config, options = {}) {
       }
 
       const auth = await getAuth(shouldForceRefresh);
+      console.log("patch API details:", {
+        ...config,
+        baseURL: `${auth.instanceUrl}/services/data/${env.apiVersion}`,
+        headers: {
+          Authorization: `Bearer ${auth.accessToken}`,
+          'Content-Type': 'application/json',
+          ...(config.headers || {})
+        }
+      });
       return await axios({
         timeout: 15000,
         ...config,

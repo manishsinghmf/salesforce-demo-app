@@ -1,0 +1,62 @@
+[
+  {
+    "customer_id": "CUST-1001",
+    "name": "Acme Retail",
+    "loyalty_status": "Gold"
+  },
+  {
+    "customer_id": "CUST-1002",
+    "name": "Northstar Outfitters",
+    "loyalty_status": "Silver"
+  },
+  {
+    "customer_id": "CUST-1003",
+    "name": "Blue Ridge Supplies",
+    "loyalty_status": "Bronze"
+  },
+  {
+    "customer_id": "CUST-1004",
+    "name": "Metro Health Partners",
+    "loyalty_status": "Gold"
+  },
+  {
+    "customer_id": "CUST-1005",
+    "name": "Summit Office Co",
+    "loyalty_status": "Silver"
+  },
+  {
+    "customer_id": "CUST-1006",
+    "name": "Evergreen Foods",
+    "loyalty_status": "Gold"
+  },
+  {
+    "customer_id": "CUST-1007",
+    "name": "Pioneer Manufacturing",
+    "loyalty_status": "Bronze"
+  },
+  {
+    "customer_id": "CUST-1008",
+    "name": "Canyon Electronics",
+    "loyalty_status": "Silver"
+  },
+  {
+    "customer_id": "CUST-1009",
+    "name": "Harbor Logistics",
+    "loyalty_status": "Gold"
+  },
+  {
+    "customer_id": "CUST-1010",
+    "name": "Lakeside Home Goods",
+    "loyalty_status": "Bronze"
+  },
+  {
+    "customer_id": "CUST-1011",
+    "name": "Redwood Financial",
+    "loyalty_status": "Silver"
+  },
+  {
+    "customer_id": "CUST-1012",
+    "name": "Vertex Consulting",
+    "loyalty_status": "Gold"
+  }
+]

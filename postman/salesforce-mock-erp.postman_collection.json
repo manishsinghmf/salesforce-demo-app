@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Salesforce Mock ERP Middleware Demo",
+    "description": "Repeatable demo workflow for the Salesforce Mock ERP middleware sync prototype.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List ERP Customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers"
+      }
+    },
+    {
+      "name": "List ERP Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Reset Demo Data",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/demo/reset/all"
+      }
+    },
+    {
+      "name": "Create ERP Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": \"CUST-2001\",\n  \"name\": \"Atlas Training Co\",\n  \"loyalty_status\": \"Gold\"\n}"
+        },
+        "url": "{{baseUrl}}/api/customers"
+      }
+    },
+    {
+      "name": "Create ERP Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ORD-9901\",\n  \"customer_id\": \"CUST-2001\",\n  \"order_total\": 450\n}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Sync ERP To Salesforce - All",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sync/erp-to-salesforce/all"
+      }
+    },
+    {
+      "name": "Sync Salesforce To ERP",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sync/salesforce-to-erp"
+      }
+    },
+    {
+      "name": "Sync Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sync/status"
+      }
+    },
+    {
+      "name": "Relationship Query",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sync/salesforce/order-relationships"
+      }
+    },
+    {
+      "name": "Invalid Order Validation Demo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ORD-BAD-1\",\n  \"customer_id\": \"CUST-1001\",\n  \"order_total\": 0\n}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    }
+  ]
+}

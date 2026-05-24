@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "check": "node --check server.js && node --check config/env.js && node --check routes/customers.js && node --check routes/orders.js && node --check services/logger.js && node --check services/salesforceAuth.js && node --check services/salesforceCustomerSync.js && node --check services/salesforceOrderSync.js && node --check services/pollingService.js"
+    "check": "node --check server.js && node --check config/env.js && node --check routes/customers.js && node --check routes/orders.js && node --check routes/demo.js && node --check services/logger.js && node --check services/salesforceAuth.js && node --check services/salesforceClient.js && node --check services/salesforceCustomerSync.js && node --check services/salesforceOrderSync.js && node --check services/pollingService.js && node --check services/syncState.js && node --check services/demoReset.js"
   },
   "keywords": [
     "salesforce",

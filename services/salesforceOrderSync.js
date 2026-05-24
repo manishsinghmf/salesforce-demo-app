@@ -1,6 +1,6 @@
 const fs = require('fs/promises');
 const path = require('path');
-const { salesforceRequest, salesforceErrorDetails } = require('./salesforceAuth');
+const salesforceClient = require('./salesforceClient');
 const { logSyncEvent } = require('./logger');
 
 const ordersPath = path.join(__dirname, '..', 'data', 'orders.json');
@@ -37,11 +37,12 @@ async function upsertOrderToSalesforce(order) {
     }
   };
 
-  return salesforceRequest({
-    method: 'PATCH',
-    url: `/sobjects/Customer_Order__c/External_Order_Id__c/${encodeURIComponent(order.order_id)}`,
-    data: payload
-  });
+  return salesforceClient.upsertByExternalId(
+    'Customer_Order__c',
+    'External_Order_Id__c',
+    order.order_id,
+    payload
+  );
 }
 
 function summarizeResults(results) {
@@ -70,7 +71,7 @@ async function syncOrdersToSalesforce() {
       });
       results.push({ externalId: order.order_id, status: 'SUCCESS' });
     } catch (error) {
-      const details = error.salesforceDetails || salesforceErrorDetails(error);
+      const details = error.salesforceDetails || salesforceClient.salesforceErrorDetails(error);
       await logSyncEvent({
         direction: 'ERP → Salesforce',
         recordType: 'Order',
@@ -93,13 +94,7 @@ async function queryUpdatedSalesforceOrders(lastSyncTime) {
     WHERE LastModifiedDate > ${lastSyncTime}
   `;
 
-  const response = await salesforceRequest({
-    method: 'GET',
-    url: '/query',
-    params: { q: soql.replace(/\s+/g, ' ').trim() }
-  });
-
-  return response.data.records || [];
+  return salesforceClient.query(soql);
 }
 
 async function applySalesforceOrdersToErp(records) {
@@ -157,13 +152,7 @@ async function queryOrderRelationships() {
     FROM Customer_Order__c
   `;
 
-  const response = await salesforceRequest({
-    method: 'GET',
-    url: '/query',
-    params: { q: soql.replace(/\s+/g, ' ').trim() }
-  });
-
-  return response.data.records || [];
+  return salesforceClient.query(soql);
 }
 
 module.exports = {

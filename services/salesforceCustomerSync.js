@@ -1,6 +1,6 @@
 const fs = require('fs/promises');
 const path = require('path');
-const { salesforceRequest, salesforceErrorDetails } = require('./salesforceAuth');
+const salesforceClient = require('./salesforceClient');
 const { logSyncEvent } = require('./logger');
 
 const customersPath = path.join(__dirname, '..', 'data', 'customers.json');
@@ -33,11 +33,12 @@ async function upsertCustomerToSalesforce(customer) {
     Last_Updated_By_System__c: 'ERP'
   };
 
-  return salesforceRequest({
-    method: 'PATCH',
-    url: `/sobjects/Customer_Profile__c/External_Customer_Id__c/${encodeURIComponent(customer.customer_id)}`,
-    data: payload
-  });
+  return salesforceClient.upsertByExternalId(
+    'Customer_Profile__c',
+    'External_Customer_Id__c',
+    customer.customer_id,
+    payload
+  );
 }
 
 function summarizeResults(results) {
@@ -66,7 +67,7 @@ async function syncCustomersToSalesforce() {
       });
       results.push({ externalId: customer.customer_id, status: 'SUCCESS' });
     } catch (error) {
-      const details = error.salesforceDetails || salesforceErrorDetails(error);
+      const details = error.salesforceDetails || salesforceClient.salesforceErrorDetails(error);
       await logSyncEvent({
         direction: 'ERP → Salesforce',
         recordType: 'Customer',
@@ -88,13 +89,7 @@ async function queryUpdatedSalesforceCustomers(lastSyncTime) {
     WHERE LastModifiedDate > ${lastSyncTime}
   `;
 
-  const response = await salesforceRequest({
-    method: 'GET',
-    url: '/query',
-    params: { q: soql.replace(/\s+/g, ' ').trim() }
-  });
-
-  return response.data.records || [];
+  return salesforceClient.query(soql);
 }
 
 async function applySalesforceCustomersToErp(records) {

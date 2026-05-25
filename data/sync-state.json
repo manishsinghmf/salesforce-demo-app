@@ -1,16 +1,10 @@
 {
   "lastERPToSalesforceSync": "2026-05-22T07:29:44.962Z",
-  "lastSalesforceToERPSync": null,
-  "lastRunStartedAt": "2026-05-22T09:01:10.422Z",
-  "lastRunFinishedAt": "2026-05-22T09:01:13.437Z",
-  "lastRunStatus": "FAILURE",
-  "lastRunError": {
-    "status": 400,
-    "data": {
-      "error": "invalid_grant",
-      "error_description": "expired access/refresh token"
-    }
-  },
+  "lastSalesforceToERPSync": "2026-05-24T09:13:26.875Z",
+  "lastRunStartedAt": "2026-05-24T09:13:26.875Z",
+  "lastRunFinishedAt": "2026-05-24T09:13:27.147Z",
+  "lastRunStatus": "SUCCESS",
+  "lastRunError": null,
   "lastDirection": "Salesforce → ERP",
   "customersProcessed": 0,
   "ordersProcessed": 0,
